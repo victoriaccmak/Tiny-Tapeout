@@ -5,7 +5,7 @@
 
 `default_nettype none
 
-module tt_um_oiia_goose (
+module tt_um_goose (
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
     input  wire [7:0] uio_in,   // IOs: Input path
@@ -16,22 +16,12 @@ module tt_um_oiia_goose (
     input  wire       rst_n     // reset_n - low to reset
 );
 
-    // VGA signals
-    wire hsync;
-    wire vsync;
-    wire [1:0] R;
-    wire [1:0] G;
-    wire [1:0] B;
-    wire video_active;
-    wire [9:0] pix_x;
-    wire [9:0] pix_y;
-    wire sound;
-    reg [9:0] counter;
-
-    // Goose RGB
-    wire [1:0] goose_R;
-    wire [1:0] goose_G;
-    wire [1:0] goose_B;
+  // All output pins must be assigned. If not used, assign to 0.
+  assign uio_out = 0;
+  assign uio_oe  = 0;
+  graphics gfx(.clk(clk), .rst_n(rst_n), .vga_pmod(uo_out));
+  // List all unused inputs to prevent warnings
+  wire _unused = &{ena, clk, ui_in, uio_in, 1'b0};
 
     // Background RGB
     wire [1:0] moving_grass_R;
